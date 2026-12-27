@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { render } from './update.mjs';
 
-const template = 'Intro\n<!-- gallery -->\n<!-- /gallery -->\nStory\n<!-- release -->\n<!-- /release -->\nEnd';
+const template = 'Intro\n<!-- icon -->\n<!-- /icon -->\n<!-- gallery -->\n<!-- /gallery -->\nStory\n<!-- more -->\n<!-- /more -->\n<!-- release -->\n<!-- /release -->\nEnd';
 const now = new Date('2025-04-02T00:00:00Z');
 
 function listing(version, overrides = {}) {
@@ -20,7 +20,7 @@ function listing(version, overrides = {}) {
 
 const first = render(listing('1.2.9'), template, undefined, now);
 
-test('unchanged listing stays byte-identical and preserves the case study', () => {
+test('unchanged listing stays byte-identical and preserves the feature descriptions', () => {
   assert.deepEqual(render(listing('1.2.9'), first.readme, first.history, now), first);
   assert.match(first.readme, /Intro[\s\S]+Story[\s\S]+End$/);
 });
@@ -49,7 +49,7 @@ test('same-version store edits refresh the gallery and replace only the latest n
 
 test('wrong app, incomplete data, invalid dates and non-Apple images fail closed', () => {
   for (const change of [
-    { trackId: 0 }, { bundleId: 'another.app' }, { version: 'unknown' },
+    { artworkUrl100: 'https://example.org/icon.jpg' }, { trackId: 0 }, { bundleId: 'another.app' }, { version: 'unknown' },
     { releaseNotes: '' }, { screenshotUrls: [] }, { screenshotUrls: ['https://example.org/a'] },
     { currentVersionReleaseDate: '2025-04-03T20:00:00Z' },
     { currentVersionReleaseDate: '2025-02-31T20:00:00Z' },
@@ -58,4 +58,17 @@ test('wrong app, incomplete data, invalid dates and non-Apple images fail closed
   }
   assert.throws(() => render({ resultCount: 0, results: [] }, first.readme, first.history, now));
   assert.throws(() => render(listing('1.3'), 'Missing markers', first.history, now));
+});
+
+test('screens follow their features when Apple reorders or adds images', () => {
+  const root = 'https://is1-ssl.mzstatic.com/image/thumb/';
+  const names = ['03-share-recap', '05-lore-counter', '02-home', '01-explore-stores', '07-new'];
+  const app = listing('1.3', {
+    artworkUrl100: root + 'icon.jpg',
+    screenshotUrls: names.map(name => root + name + '.png/320x480bb.jpg'),
+  });
+  const { readme } = render(app, first.readme, first.history, now);
+  assert.match(readme, /icon\.jpg.*02-home.*05-lore-counter.*Story.*01-explore-stores.*03-share-recap.*07-new/s);
+  assert.equal(readme.match(/320x480bb/g).length, names.length);
+  assert.doesNotMatch(readme, /test\.jpg/);
 });

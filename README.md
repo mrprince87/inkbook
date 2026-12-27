@@ -1,60 +1,60 @@
-# InkBook
+<!-- icon -->
+<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/3d/2a/653d2a6a-b81a-adfc-94b9-ae6f35fc5da5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
+<!-- /icon -->
 
-**A tournament companion for Disney Lorcana players** · [Download on the App Store](https://apps.apple.com/us/app/id6794263817)
+<h1 align="center">InkBook · Illumineers’ Network</h1>
 
-I’m Alessio Nicolai. I built InkBook around the few minutes players have between rounds. They need to find their next table, check how their friends are doing and get back to the game. After the event, the same results can help them decide which matchups to practice.
+<p align="center">
+  A free companion app for Disney Lorcana players.<br>
+  Find your next event, follow every round and keep your tournament history in one place.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/us/app/id6794263817"><strong>Download on the App Store</strong></a> ·
+  <a href="https://inkbook.gg">InkBook.gg</a> ·
+  <a href="RELEASES.md">What’s new</a>
+</p>
+
+## On tournament day
 
 <!-- gallery -->
 <p align="center">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/72/e3/b8/72e3b8a6-b6d1-fa46-f168-ebd32a68abe5/01-home.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 1">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/05/dc/f805dc42-0e60-5698-0514-bbae9e4202ca/03-standings.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 3">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4d/89/a1/4d89a14e-e4ab-481a-3824-88d218864a34/06-dlc-london-win-rates.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 6">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/72/e3/b8/72e3b8a6-b6d1-fa46-f168-ebd32a68abe5/01-home.png/320x480bb.jpg" width="31%" alt="Home feed with a live pairing, table number and round timer">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/3f/3e/583f3e27-3c83-ac9e-87d7-262d270654cd/02-lore-counter.png/320x480bb.jpg" width="31%" alt="Two-player lore counter with the round timer between the scores">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/05/dc/f805dc42-0e60-5698-0514-bbae9e4202ca/03-standings.png/320x480bb.jpg" width="31%" alt="Tournament standings with points and records by round">
 </p>
-
-<details>
-<summary>More App Store screenshots</summary>
-
-<p align="center">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/3f/3e/583f3e27-3c83-ac9e-87d7-262d270654cd/02-lore-counter.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 2">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/03/96/fe/0396feac-a625-96bd-3fee-0fdfed897087/04-share-recap.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 4">
-  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/0a/a9/040aa9ff-9338-5d2e-f43c-2b26463cfe92/05-explore-stores.png/320x480bb.jpg" width="31%" alt="InkBook on iPhone, App Store screenshot 5">
-</p>
-
-</details>
 <!-- /gallery -->
 
-## Three decisions behind the product
+**Find your table.** Get a notification when pairings go up. Open Home to see who you’re playing, where to sit and how much time is left. Pin your event so it stays at the top of your feed.
 
-### Put the next table on the home screen
+**Track both players’ lore.** Set your phone between you and your opponent so each player can read their score. The round timer stays in view, and you can check the log of every lore change.
 
-When a new round starts, a player needs one pairing out of a room full of matches. InkBook puts the opponent, table number and round timer together. Players can pin a tournament to keep it in view while following friends at other events. The full standings and tiebreakers are a tap away.
+**Follow the standings.** Check standings and tiebreakers after each round, see how many matches are still going and follow a friend’s run even when you’re watching from home.
 
-### Give a win rate some context
+## Between events
 
-A deck winning 6 of 10 matches and another winning 600 of 1,000 both show 60%. I wanted players to see how much evidence sits behind each number.
+<!-- more -->
+<p align="center">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/0a/a9/040aa9ff-9338-5d2e-f43c-2b26463cfe92/05-explore-stores.png/320x480bb.jpg" width="31%" alt="Explore map showing nearby stores and events">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4d/89/a1/4d89a14e-e4ab-481a-3824-88d218864a34/06-dlc-london-win-rates.png/320x480bb.jpg" width="31%" alt="Ink combinations, win rates and match counts at DLC London">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/03/96/fe/0396feac-a625-96bd-3fee-0fdfed897087/04-share-recap.png/320x480bb.jpg" width="31%" alt="Tournament recap card with options for sharing results">
+</p>
+<!-- /more -->
 
-InkBook shows the record and match count alongside the percentage. It flags estimates with a wide confidence interval and lets players compare specific deck matchups. Players can also filter by tournament stage to see how the field changes as the event progresses.
+**Find a place to play.** Explore nearby stores on the map, follow your favorites and browse upcoming events. Add friends by QR code to keep up with their results.
 
-### Let players choose what leaves the app
+**See what people played.** At events with deck data, open Meta Stats to see which ink combinations were popular, how they performed against each other and which ones made the top cut.
 
-A player might want to share a tournament finish while keeping their deck choice or their opponents’ names private. I built a recap card with a preview, optional deck colors and aliases for opponents. Private match notes stay in the player’s own history.
+**Share your finish.** Turn your round-by-round results into a recap card. Pick a background and choose whether to show your inks and your opponents’ usernames.
 
-## My role
+## Your tournament history
 
-I took InkBook from product design through release and ongoing operation. My work spans tournament data quality, statistical analysis, mobile interaction design and release management.
-
-| Area | Work |
-| --- | --- |
-| Data engineering | Bring schedules, pairings and results together as events progress. Account for incomplete results and corrections. |
-| Analytics | Define which matches contribute to comparisons, test edge cases and communicate uncertainty to players. |
-| Product engineering | Connect live event tracking, a two-player score counter and post-event analysis in one mobile experience. |
-
-**Technology** · TypeScript, React Native, Expo, Next.js, PostgreSQL and Supabase
+Connect your Ravensburger Play Hub profile to revisit past events and opponents. Record the inks you played, keep private notes on individual matches and check your record the next time you face a familiar opponent.
 
 <!-- release -->
-## Latest iOS release
+## What’s new in 1.1.17
 
-**1.1.17** · December 24, 2026
+December 24, 2026 · [All releases](RELEASES.md)
 
 - Tutorial for Home feed added
 - Option to Follow stores
@@ -66,11 +66,11 @@ I took InkBook from product design through release and ongoing operation. My wor
 - iPhone Duo compatibility
 - Bug fixes
 
-[Release history](RELEASES.md) · US App Store listing verified in December 2026
+<!-- US App Store listing verified in December 2026 -->
 <!-- /release -->
 
 ---
 
-This repository contains my case study and the script that refreshes the screenshots and release notes from Apple’s US storefront. The application source is private.
+Created by [Alessio Nicolai](https://github.com/mrprince87) · [InkBook on Instagram](https://instagram.com/inkbook.gg)
 
 InkBook is an unofficial companion app. It is not published, endorsed or specifically approved by Disney or Ravensburger.

@@ -15,26 +15,39 @@ function replaceSection(text, name, body) {
   return text.slice(0, text.indexOf(start) + start.length) + '\n' + body + '\n' + text.slice(text.indexOf(end));
 }
 
-function screenshot(url, index) {
+function appleImage(url) {
   assert.equal(typeof url, 'string');
   assert.match(url, /^https:\/\/is\d+-ssl\.mzstatic\.com\/image\/thumb\/[A-Za-z0-9_./%~-]+$/);
-  return '<img src="' + url + '" width="31%" alt="InkBook on iPhone, App Store screenshot ' + (index + 1) + '">';
+  return url;
 }
 
-function gallery(urls) {
+// Match the subject, not Apple's ordering. Unrecognized images still appear in store order.
+const subjects = [
+  ['home', 'Home feed with a live pairing, table number and round timer'],
+  ['lore-counter', 'Two-player lore counter with the round timer between the scores'],
+  ['standings', 'Tournament standings with points and records by round'],
+  ['explore-stores', 'Explore map showing nearby stores and events'],
+  ['dlc-london-win-rates', 'Ink combinations, win rates and match counts at DLC London'],
+  ['share-recap', 'Tournament recap card with options for sharing results'],
+];
+
+function galleries(urls) {
   assert(Array.isArray(urls) && urls.length > 0 && urls.length <= 10);
-  const images = urls.map(screenshot);
-  // Lead with the opening, middle and closing examples from the store.
-  const featured = new Set([0, Math.floor((images.length - 1) / 2), images.length - 1]);
-  const rest = images.filter((_, index) => !featured.has(index));
-  const row = items => '<p align="center">\n  ' + items.join('\n  ') + '\n</p>';
-  const blocks = [row([...featured].map(index => images[index]))];
-  if (rest.length) {
-    blocks.push('<details>\n<summary>More App Store screenshots</summary>');
-    while (rest.length) blocks.push(row(rest.splice(0, 3)));
-    blocks.push('</details>');
-  }
-  return blocks.join('\n\n');
+  const groups = [[], []];
+  urls.forEach((url, index) => {
+    const file = appleImage(url).split('/').at(-2).replace(/^\d+-/, '').replace(/\.[^.]+$/, '');
+    const rank = subjects.findIndex(([name]) => file === name);
+    const alt = subjects[rank]?.[1] ?? 'InkBook on iPhone, App Store screenshot ' + (index + 1);
+    const group = rank < 0 ? Number(index >= 3) : Number(rank >= 3);
+    groups[group].push({ order: rank < 0 ? subjects.length + index : rank,
+      image: '<img src="' + url + '" width="31%" alt="' + alt + '">' });
+  });
+  return groups.map(group => {
+    const images = group.sort((a, b) => a.order - b.order).map(item => item.image);
+    const rows = [];
+    while (images.length) rows.push('<p align="center">\n  ' + images.splice(0, 3).join('\n  ') + '\n</p>');
+    return rows.join('\n\n');
+  });
 }
 
 function notes(text, version) {
@@ -72,10 +85,15 @@ export function render(data, readme, history = heading, now = new Date()) {
   const older = entries.split(/(?=^## )/m).slice(1).join('');
   const prior = current === version ? older : entries;
   const archive = heading + '## ' + entry + '\n' + (prior ? '\n' + prior : '');
-  const release = '## Latest iOS release\n\n**' + version + '** · ' + released + '\n\n' + bullets
-    + '\n\n[Release history](RELEASES.md) · US App Store listing verified in ' + month;
-  const updated = replaceSection(readme, 'gallery', gallery(app.screenshotUrls));
-  return { readme: replaceSection(updated, 'release', release), history: archive };
+  const release = '## What’s new in ' + version + '\n\n' + released + ' · [All releases](RELEASES.md)\n\n'
+    + bullets + '\n\n<!-- US App Store listing verified in ' + month + ' -->';
+  const icon = app.artworkUrl100
+    ? '<p align="center"><img src="' + appleImage(app.artworkUrl100) + '" width="80" alt="InkBook"></p>'
+    : '';
+  const [gallery, more] = galleries(app.screenshotUrls);
+  const sections = { icon, gallery, more, release };
+  for (const [name, body] of Object.entries(sections)) readme = replaceSection(readme, name, body);
+  return { readme, history: archive };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
