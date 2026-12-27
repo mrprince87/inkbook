@@ -36,7 +36,7 @@ const writer = `Edit InkBook's public feature guide for Disney Lorcana players. 
 Find player actions in the evidence lines missing from the guide. Prioritize new actions in release notes such as navigating between multiple items, following or sharing. Return only necessary edits.
 Read each line for its distinct capability. For example, pinning an event and switching between events are different actions. Do not add claims from examples.
 Skip bug fixes, vague changes, tutorials, compatibility, pricing, future plans and anything already covered.
-For a changed capability target its existing paragraph ID, keeping its useful details. Use the same title. Return the full revised paragraph body with no title in the text field. The first history paragraph has an empty title.
+For a changed capability target its existing paragraph ID, keeping its useful details. Use the same title. Return the full revised paragraph body with no title in the text field. Replace redundant sentences. Keep it under 45 words and check grammar. The first history paragraph has an empty title.
 For a distinct new player capability choose add-day (live tournament), add-between (discovery, deck tools, analysis or sharing) or add-history (personal records).
 Use one short action title without punctuation and one or two direct sentences addressed to the player. No markup, links, hype, dates, version numbers, job language or technical implementation. Never infer extra capabilities.
 Pick exactly one supplied evidence line per edit. No edit without evidence. Combine edits for the same paragraph. An empty edits array is valid.`;
@@ -68,6 +68,15 @@ function plain(s, max) {
   return typeof s === 'string' && s.length <= max && s === s.trim()
     && /^[\p{L}\p{M}\p{N} .,!?‘’'“”"()&–—-]*$/u.test(s)
     && !/\w\.\w|\b(?:https?|www|coming soon|beta|upcoming release)\b/i.test(s);
+}
+
+// A model may rephrase an existing feature instead of adding information.
+function addsInformation(evidence, previous) {
+  const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    .map(word => word.replace(/s$/, '').replace(/^tournament$/, 'event'))
+    .filter(word => !/^(?:a|an|the|in|to|for|at|of|on|and|or|with|from|your|you|can|now|new|added|easily|option|ability|improved|updated|support)$/.test(word));
+  const known = new Set(words(previous));
+  return words(evidence).some(word => !known.has(word));
 }
 
 export async function refresh(readme, app, generate = complete) {
@@ -104,16 +113,17 @@ export async function refresh(readme, app, generate = complete) {
     const existing = original[target]?.match(/^\*\*(.+?)\.\*\* /)?.[1];
     const label = existing ?? rawTitle.trim().replace(/^\*\*|\*\*$/g, '').replace(/[.!?]+$/, '').trim();
     const text = rawText.trim().replace(/^\*\*[^*\n]+\*\*\s*/, '').trim();
-    if (!plain(label, 52) || (!label && target !== 'history0') || !plain(text, 320) || text.length < 12) {
+    if (text.split(/\s+/).length > 50 || !plain(label, 52) || (!label && target !== 'history0') || !plain(text, 320) || text.length < 12) {
       console.log('Skipped invalid plain text', { titleLength: label.length, bodyLength: text.length });
       continue;
     }
     const paragraph = (label ? '**' + label + '.** ' : '') + text;
+    const covered = add ? Object.values(paragraphs) : [original[target]];
+    if (covered.some(s => !addsInformation(evidence, s))) continue;
     if (Object.values(paragraphs).some(s => s === paragraph || (add && s.startsWith('**' + label + '.**')))) {
       console.log('Already present.');
       continue;
     }
-    console.log('Checking candidate:', JSON.stringify({ target, paragraph }));
     const { supported } = await generate(reviewer, {
       evidence, target, previous: original[target] ?? '', proposed: paragraph,
       otherFeatures: Object.entries(paragraphs).filter(([id]) => id !== target).map(([, value]) => value),

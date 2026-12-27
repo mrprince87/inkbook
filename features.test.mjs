@@ -63,3 +63,24 @@ test('handles a copied bold heading without allowing markup in the body', async 
   }]));
   assert.match(result, /\*\*Follow stores\.\*\* Follow your favorite stores\./);
 });
+
+test('a repeated feature cannot crowd out a new action in the same paragraph', async () => {
+  const repeated = 'Pin tournaments in Home feed';
+  const change = 'Tournament quick switcher added to Home feed';
+  const current = template.replace('See your opponent on Home.', 'Pin your event to the top of the Home feed.');
+  const result = await refresh(current, { ...app, releaseNotes: repeated + '\n' + change }, propose([
+    { target: 'day0', title: 'Pin events', evidence: repeated, text: 'Pin tournaments in Home feed.' },
+    { target: 'day0', title: 'Pin events', evidence: change, text: 'Pin an event or switch between tournaments on Home.' },
+  ]));
+  assert.match(result, /switch between tournaments/);
+  assert.doesNotMatch(result, /Pin tournaments in Home feed/);
+});
+
+test('a recap already described in the guide does not get a redundant sentence', async () => {
+  const current = template.replace('Explore nearby stores.', 'Share your tournament recap.');
+  const evidence = 'Easily share tournament recaps';
+  const result = await refresh(current, { ...app, releaseNotes: evidence }, propose([
+    { ...addition, target: 'between0', evidence, text: 'Share your tournament recap. Send it to friends.' },
+  ]));
+  assert.doesNotMatch(result, /Send it to friends/);
+});
