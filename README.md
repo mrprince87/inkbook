@@ -57,7 +57,7 @@
 Connect your Ravensburger Play Hub profile to revisit past events and opponents. Record the inks you played, keep private notes on individual matches and check your record the next time you face a familiar opponent.
 <!-- /history -->
 
-<!-- features: pending -->
+<!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:b32be76efe7a68bba8d1138451f8da77afeb5cb9789df29d5d1c7ebdb6ea5965 -->
 <!-- release -->
 ## What’s new in 1.1.17
 
