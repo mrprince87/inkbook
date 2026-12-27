@@ -66,7 +66,7 @@ I took InkBook from product design through release and ongoing operation. My wor
 - iPhone Duo compatibility
 - Bug fixes
 
-[Release history](RELEASES.md)
+[Release history](RELEASES.md) · US App Store listing verified in December 2026
 <!-- /release -->
 
 ---
