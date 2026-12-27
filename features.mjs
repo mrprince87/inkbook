@@ -36,7 +36,7 @@ const writer = `Edit InkBook's public feature guide for Disney Lorcana players. 
 Find player actions in the evidence lines missing from the guide. Prioritize new actions in release notes such as navigating between multiple items, following or sharing. Return only necessary edits.
 Read each line for its distinct capability. For example, pinning an event and switching between events are different actions. Do not add claims from examples.
 Skip bug fixes, vague changes, tutorials, compatibility, pricing, future plans and anything already covered.
-For a changed capability target its existing paragraph ID, keeping its useful details. Preserve its bold title by returning that title as plain text. The first history paragraph has an empty title.
+For a changed capability target its existing paragraph ID, keeping its useful details. Use the same title. Return the full revised paragraph body with no title in the text field. The first history paragraph has an empty title.
 For a distinct new player capability choose add-day (live tournament), add-between (discovery, deck tools, analysis or sharing) or add-history (personal records).
 Use one short action title without punctuation and one or two direct sentences addressed to the player. No markup, links, hype, dates, version numbers, job language or technical implementation. Never infer extra capabilities.
 Pick exactly one supplied evidence line per edit. No edit without evidence. Combine edits for the same paragraph. An empty edits array is valid.`;
@@ -86,19 +86,34 @@ export async function refresh(readme, app, generate = complete) {
     target: { type: 'string', enum: [...Object.keys(paragraphs), ...sections.map(name => 'add-' + name)] },
     title: line, text: line,
   });
-  const { edits } = await generate(writer, { evidenceLines, paragraphs },
+  const guide = Object.fromEntries(Object.entries(paragraphs).map(([id, value]) => {
+    const parts = value.match(/^\*\*(.+?)\.\*\* (.+)$/);
+    return [id, { title: parts?.[1] ?? '', text: parts?.[2] ?? value }];
+  }));
+  const { edits } = await generate(writer, { evidenceLines, guide },
     record({ edits: { type: 'array', maxItems: 6, items: edit } }));
   assert(Array.isArray(edits) && edits.length <= 6);
   let count = 0;
-  for (const { evidence, target, title, text } of edits) {
+  for (const { evidence, target, title: rawTitle, text: rawText } of edits) {
     const add = sections.find(name => target === 'add-' + name);
     if (!evidenceLines.includes(evidence)) continue;
     console.log('Reviewing evidence line', evidenceLines.indexOf(evidence) + 1);
     if (!add && (!Object.hasOwn(original, target) || original[target] !== paragraphs[target])) continue;
-    if (!plain(title, 52) || (!title && target !== 'history0') || !plain(text, 320) || text.length < 12) continue;
-    const label = title.replace(/[.!?]+$/, '');
+    if (typeof rawText !== 'string' || typeof rawTitle !== 'string') continue;
+    // The guide uses bold titles. Normalize a copied prefix, never insert raw Markdown.
+    const existing = original[target]?.match(/^\*\*(.+?)\.\*\* /)?.[1];
+    const label = existing ?? rawTitle.trim().replace(/^\*\*|\*\*$/g, '').replace(/[.!?]+$/, '').trim();
+    const text = rawText.trim().replace(/^\*\*[^*\n]+\*\*\s*/, '').trim();
+    if (!plain(label, 52) || (!label && target !== 'history0') || !plain(text, 320) || text.length < 12) {
+      console.log('Skipped invalid plain text', { titleLength: label.length, bodyLength: text.length });
+      continue;
+    }
     const paragraph = (label ? '**' + label + '.** ' : '') + text;
-    if (Object.values(paragraphs).some(s => s === paragraph || (add && s.startsWith('**' + label + '.**')))) continue;
+    if (Object.values(paragraphs).some(s => s === paragraph || (add && s.startsWith('**' + label + '.**')))) {
+      console.log('Already present.');
+      continue;
+    }
+    console.log('Checking candidate:', JSON.stringify({ target, paragraph }));
     const { supported } = await generate(reviewer, {
       evidence, target, previous: original[target] ?? '', proposed: paragraph,
       otherFeatures: Object.entries(paragraphs).filter(([id]) => id !== target).map(([, value]) => value),

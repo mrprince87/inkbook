@@ -56,3 +56,10 @@ test('failed inference stays retryable and missing section markers are rejected'
   assert(featureInput(app, template));
   assert.throws(() => featureInput(app, template.replace('<!-- /day -->', '')));
 });
+
+test('handles a copied bold heading without allowing markup in the body', async () => {
+  const result = await refresh(template, app, propose([{
+    ...addition, title: '**Follow stores.**', text: '**Follow stores.** Follow your favorite stores.',
+  }]));
+  assert.match(result, /\*\*Follow stores\.\*\* Follow your favorite stores\./);
+});
