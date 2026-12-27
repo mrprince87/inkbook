@@ -72,3 +72,11 @@ test('screens follow their features when Apple reorders or adds images', () => {
   assert.equal(readme.match(/320x480bb/g).length, names.length);
   assert.doesNotMatch(readme, /test\.jpg/);
 });
+
+test('new screenshots follow a matching feature even when first in the listing', () => {
+  const guide = template.replace('Story', 'Story\n<!-- between -->\nFollow stores.\n<!-- /between -->');
+  const { readme } = render(listing('1.3', {
+    screenshotUrls: ['https://is1-ssl.mzstatic.com/image/thumb/01-follow-stores.png/320x480bb.jpg'],
+  }), guide, undefined, now);
+  assert.match(readme, /Story.*follow-stores/s);
+});

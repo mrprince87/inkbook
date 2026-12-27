@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const endpoint = 'https://itunes.apple.com/lookup?id=6794263817&country=us';
@@ -31,14 +31,27 @@ const subjects = [
   ['share-recap', 'Tournament recap card with options for sharing results'],
 ];
 
-function galleries(urls) {
+function featureGroup(file, readme, index) {
+  // New store screenshots often carry descriptive filenames. Only override store
+  // order if one feature section has a unique best match.
+  const words = file.toLowerCase().split(/[^a-z]+/).filter(w => w.length >= 4);
+  const scores = ['day', 'between', 'history'].map(name => {
+    const block = readme.split('<!-- ' + name + ' -->')[1]?.split('<!-- /' + name + ' -->')[0] || '';
+    const terms = new Set(block.toLowerCase().split(/[^a-z]+/));
+    return words.filter(word => terms.has(word)).length;
+  });
+  const live = scores[0], other = Math.max(scores[1], scores[2]);
+  return live === other ? Number(index >= 3) : Number(live < other);
+}
+
+function galleries(urls, readme) {
   assert(Array.isArray(urls) && urls.length > 0 && urls.length <= 10);
   const groups = [[], []];
   urls.forEach((url, index) => {
     const file = appleImage(url).split('/').at(-2).replace(/^\d+-/, '').replace(/\.[^.]+$/, '');
     const rank = subjects.findIndex(([name]) => file === name);
     const alt = subjects[rank]?.[1] ?? 'InkBook on iPhone, App Store screenshot ' + (index + 1);
-    const group = rank < 0 ? Number(index >= 3) : Number(rank >= 3);
+    const group = rank < 0 ? featureGroup(file, readme, index) : Number(rank >= 3);
     groups[group].push({ order: rank < 0 ? subjects.length + index : rank,
       image: '<img src="' + url + '" width="31%" alt="' + alt + '">' });
   });
@@ -48,6 +61,11 @@ function galleries(urls) {
     while (images.length) rows.push('<p align="center">\n  ' + images.splice(0, 3).join('\n  ') + '\n</p>');
     return rows.join('\n\n');
   });
+}
+
+export function updateGalleries(readme, urls) {
+  const [gallery, more] = galleries(urls, readme);
+  return replaceSection(replaceSection(readme, 'gallery', gallery), 'more', more);
 }
 
 function notes(text, version) {
@@ -90,16 +108,23 @@ export function render(data, readme, history = heading, now = new Date()) {
   const icon = app.artworkUrl100
     ? '<p align="center"><img src="' + appleImage(app.artworkUrl100) + '" width="80" alt="InkBook"></p>'
     : '';
-  const [gallery, more] = galleries(app.screenshotUrls);
-  const sections = { icon, gallery, more, release };
+  readme = updateGalleries(readme, app.screenshotUrls);
+  const sections = { icon, release };
   for (const [name, body] of Object.entries(sections)) readme = replaceSection(readme, name, body);
   return { readme, history: archive };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { featureInput } = await import('./features.mjs');
   const response = await fetch(endpoint, { redirect: 'error', signal: AbortSignal.timeout(30000) });
   assert(response.ok, 'Apple returned HTTP ' + response.status);
-  const output = render(await response.json(), readFileSync('README.md', 'utf8'), readFileSync('RELEASES.md', 'utf8'));
+  const data = await response.json();
+  const output = render(data, readFileSync('README.md', 'utf8'), readFileSync('RELEASES.md', 'utf8'));
   writeFileSync('README.md', output.readme);
   writeFileSync('RELEASES.md', output.history);
+  if (process.env.GITHUB_OUTPUT && featureInput(data.results[0], output.readme)) {
+    const { version, description, releaseNotes, screenshotUrls } = data.results[0];
+    writeFileSync(process.env.RUNNER_TEMP + '/feature-source.json', JSON.stringify({ version, description, releaseNotes, screenshotUrls }));
+    appendFileSync(process.env.GITHUB_OUTPUT, 'features=true\n');
+  }
 }

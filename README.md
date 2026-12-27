@@ -25,11 +25,13 @@
 </p>
 <!-- /gallery -->
 
+<!-- day -->
 **Find your table.** Get a notification when pairings go up. Open Home to see who you’re playing, where to sit and how much time is left. Pin your event so it stays at the top of your feed.
 
 **Track both players’ lore.** Set your phone between you and your opponent so each player can read their score. The round timer stays in view, and you can check the log of every lore change.
 
 **Follow the standings.** Check standings and tiebreakers after each round, see how many matches are still going and follow a friend’s run even when you’re watching from home.
+<!-- /day -->
 
 ## Between events
 
@@ -41,16 +43,21 @@
 </p>
 <!-- /more -->
 
+<!-- between -->
 **Find a place to play.** Explore nearby stores on the map, follow your favorites and browse upcoming events. Add friends by QR code to keep up with their results.
 
 **See what people played.** At events with deck data, open Meta Stats to see which ink combinations were popular, how they performed against each other and which ones made the top cut.
 
 **Share your finish.** Turn your round-by-round results into a recap card. Pick a background and choose whether to show your inks and your opponents’ usernames.
+<!-- /between -->
 
 ## Your tournament history
 
+<!-- history -->
 Connect your Ravensburger Play Hub profile to revisit past events and opponents. Record the inks you played, keep private notes on individual matches and check your record the next time you face a familiar opponent.
+<!-- /history -->
 
+<!-- features: pending -->
 <!-- release -->
 ## What’s new in 1.1.17
 

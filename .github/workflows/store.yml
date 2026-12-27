@@ -16,14 +16,25 @@ jobs:
   update:
     if: github.repository == 'mrprince87/inkbook' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Test release handling
-        run: node --test update.test.mjs
+        run: node --test
       - name: Read the public US listing
+        id: store
         run: node update.mjs
+      - name: Review public feature changes
+        id: features
+        if: steps.store.outputs.features == 'true'
+        timeout-minutes: 15
+        continue-on-error: true
+        run: bash .github/write-features.sh
       - name: Publish changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -- README.md RELEASES.md
           if git diff --cached --quiet; then
@@ -33,4 +44,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh the public InkBook listing"
-          git push origin HEAD:main
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+      - name: Report a pending feature refresh
+        if: steps.features.outcome == 'failure'
+        run: |
+          echo "::error::Feature review failed. Keeping the previous feature guide and retrying next sync."
+          exit 1
