@@ -1,0 +1,36 @@
+name: Refresh App Store showcase
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-store-showcase
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'mrprince87/inkbook' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test release handling
+        run: node --test update.test.mjs
+      - name: Read the public US listing
+        run: node update.mjs
+      - name: Publish changes
+        run: |
+          git add -- README.md RELEASES.md
+          if git diff --cached --quiet; then
+            echo "The showcase is current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the public InkBook listing"
+          git push origin HEAD:main

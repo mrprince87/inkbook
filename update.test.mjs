@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { render } from './update.mjs';
+
+const template = 'Intro\n<!-- gallery -->\n<!-- /gallery -->\nStory\n<!-- release -->\n<!-- /release -->\nEnd';
+const now = new Date('2025-04-02T00:00:00Z');
+
+function listing(version, overrides = {}) {
+  return {
+    resultCount: 1,
+    results: [{
+      trackId: 6794263817, bundleId: 'com.ink.book', version,
+      currentVersionReleaseDate: '2025-04-01T20:00:00Z',
+      releaseNotes: version + '\n- Updated view',
+      screenshotUrls: ['https://is1-ssl.mzstatic.com/image/thumb/test.jpg'],
+      ...overrides,
+    }],
+  };
+}
+
+const first = render(listing('1.2.9'), template, undefined, now);
+
+test('unchanged listing stays byte-identical and preserves the case study', () => {
+  assert.deepEqual(render(listing('1.2.9'), first.readme, first.history, now), first);
+  assert.match(first.readme, /Intro[\s\S]+Story[\s\S]+End$/);
+});
+
+test('new versions appear once, newest first, including double digits', () => {
+  const next = render(listing('1.2.10'), first.readme, first.history, now);
+  const last = render(listing('1.3'), next.readme, next.history, now);
+  assert.deepEqual(last.history.match(/^## [\d.]+/gm), ['## 1.3', '## 1.2.10', '## 1.2.9']);
+  assert.deepEqual(render(listing('1.3'), last.readme, last.history, now), last);
+  assert.doesNotMatch(last.readme, /1\.2\.9/);
+  assert.throws(() => render(listing('1.2.9'), next.readme, next.history, now), /Stale/);
+});
+
+test('same-version store edits refresh the gallery and replace only the latest notes', () => {
+  const next = render(listing('1.2.10'), first.readme, first.history, now);
+  const edit = listing('1.2.10', {
+    releaseNotes: 'Updated <details> @name ![image](x)',
+    screenshotUrls: ['https://is2-ssl.mzstatic.com/image/thumb/new.jpg'],
+  });
+  const updated = render(edit, next.readme, next.history, now);
+  assert.match(updated.readme, /new\.jpg/);
+  assert.doesNotMatch(updated.history, /<details>|@name|!\[image\]/);
+  assert.equal(updated.history.match(/Updated view/g).length, 1);
+  assert.equal(updated.history.match(/1\.2\.10/g).length, 1);
+});
+
+test('wrong app, incomplete data, invalid dates and non-Apple images fail closed', () => {
+  for (const change of [
+    { trackId: 0 }, { bundleId: 'another.app' }, { version: 'unknown' },
+    { releaseNotes: '' }, { screenshotUrls: [] }, { screenshotUrls: ['https://example.org/a'] },
+    { currentVersionReleaseDate: '2025-04-03T20:00:00Z' },
+    { currentVersionReleaseDate: '2025-02-31T20:00:00Z' },
+  ]) {
+    assert.throws(() => render(listing('1.3', change), first.readme, first.history, now));
+  }
+  assert.throws(() => render({ resultCount: 0, results: [] }, first.readme, first.history, now));
+  assert.throws(() => render(listing('1.3'), 'Missing markers', first.history, now));
+});
