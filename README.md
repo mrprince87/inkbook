@@ -1,5 +1,5 @@
 <!-- icon -->
-<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/3d/2a/653d2a6a-b81a-adfc-94b9-ae6f35fc5da5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
+<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/7d/c0/8b7dc0ff-7b5a-0781-59ac-f873dd7c7e49/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
 <!-- /icon -->
 
 <h1 align="center">InkBook · Illumineers’ Network</h1>
@@ -57,21 +57,16 @@
 Connect your Ravensburger Play Hub profile to revisit past events and opponents. Record the inks you played, keep private notes on individual matches and check your record the next time you face a familiar opponent.
 <!-- /history -->
 
-<!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:b32be76efe7a68bba8d1138451f8da77afeb5cb9789df29d5d1c7ebdb6ea5965 -->
+<!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:f6a71cee81f3c149cd8deee791f1832bc226ee949d80a2fc806abaf3facb1ffd -->
 <!-- release -->
-## What’s new in 1.1.17
+## What’s new in 1.1.18
 
-December 24, 2026 · [All releases](RELEASES.md)
+December 27, 2026 · [All releases](RELEASES.md)
 
-- Tutorial for Home feed added
-- Option to Follow stores
-- Follow players in tournaments
-- Friend QR code share
-- Pin tournaments in Home feed
-- Tournament quick switcher added to Home feed
-- Additional filters in Meta Stats
-- iPhone Duo compatibility
-- Bug fixes
+- Link your Melee account and explore past results, opponents and performance stats
+- Improved signup and profile claiming
+- Added email preferences
+- Bug fixes and improvements
 
 <!-- US App Store listing verified in December 2026 -->
 <!-- /release -->
