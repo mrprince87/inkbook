@@ -2,6 +2,13 @@
 
 Public iOS releases observed on the [US App Store](https://apps.apple.com/us/app/id6794263817), newest first.
 
+## 1.2.2 · December 31, 2026
+
+- Dark Mode is here&#33;
+- Enjoy InkBook in a whole new light, with deep indigo backgrounds, golden details, and softer accents throughout the app.
+- InkBook automatically follows your device’s appearance. You can also choose Light, Dark, or System under Profile → Appearance.
+- Bug fixes and improvements
+
 ## 1.2.1 · December 30, 2026
 
 - Dark Mode is here&#33;

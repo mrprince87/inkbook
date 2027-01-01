@@ -1,5 +1,5 @@
 <!-- icon -->
-<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/44/8e/81448eaf-d557-0865-0306-f96b8ec4b43e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
+<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/b7/32/fcb73234-b687-3fe9-f91c-b358df83efa0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
 <!-- /icon -->
 
 <h1 align="center">InkBook · Illumineers’ Network</h1>
@@ -63,16 +63,16 @@ Connect your Ravensburger Play Hub profile to revisit past events and opponents.
 
 <!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:f7c4ad1adfaa2ad5f39925d3189171627230c10bbcd80a44363cc86067c4599f -->
 <!-- release -->
-## What’s new in 1.2.1
+## What’s new in 1.2.2
 
-December 30, 2026 · [All releases](RELEASES.md)
+December 31, 2026 · [All releases](RELEASES.md)
 
 - Dark Mode is here&#33;
 - Enjoy InkBook in a whole new light, with deep indigo backgrounds, golden details, and softer accents throughout the app.
 - InkBook automatically follows your device’s appearance. You can also choose Light, Dark, or System under Profile → Appearance.
 - Bug fixes and improvements
 
-<!-- US App Store listing verified in December 2026 -->
+<!-- US App Store listing verified in January 2027 -->
 <!-- /release -->
 
 ---
