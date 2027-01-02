@@ -1,5 +1,5 @@
 <!-- icon -->
-<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/b7/32/fcb73234-b687-3fe9-f91c-b358df83efa0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
+<p align="center"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/fa/49/aafa49bf-d1fd-e394-6541-99beaa712d8d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="80" alt="InkBook"></p>
 <!-- /icon -->
 
 <h1 align="center">InkBook · Illumineers’ Network</h1>
@@ -61,15 +61,17 @@
 Connect your Ravensburger Play Hub profile to revisit past events and opponents. Record the inks you played, keep private notes on individual matches and check your record the next time you face a familiar opponent.
 <!-- /history -->
 
-<!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:f7c4ad1adfaa2ad5f39925d3189171627230c10bbcd80a44363cc86067c4599f -->
+<!-- features: 73eedfd7ca577e4e7b7e972e2134142a6ca82f966f60152ae426aba250874299:add3e1fe03fa496c98c189cb3187f2e5559f21d9a66c0a3c596dc2c791213499 -->
 <!-- release -->
-## What’s new in 1.2.2
+## What’s new in 1.2.3
 
-December 31, 2026 · [All releases](RELEASES.md)
+January 2, 2027 · [All releases](RELEASES.md)
 
 - Dark Mode is here&#33;
 - Enjoy InkBook in a whole new light, with deep indigo backgrounds, golden details, and softer accents throughout the app.
 - InkBook automatically follows your device’s appearance. You can also choose Light, Dark, or System under Profile → Appearance.
+- Home page filters
+- Android launch preparations
 - Bug fixes and improvements
 
 <!-- US App Store listing verified in January 2027 -->
